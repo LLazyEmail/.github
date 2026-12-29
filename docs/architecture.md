@@ -122,6 +122,10 @@ Docusaurus sites share automation through [`documentation-actions`](https://gith
 | AssemBLYA | [assemblya](https://github.com/LLazyEmail/assemblya) | Working fork of atherdon/assemblya; EN + UK |
 | fuck-ecoflow | [fuck-ecoflow](https://github.com/LLazyEmail/fuck-ecoflow) | Working fork; Docusaurus + Git LFS media |
 
+## Pull request maintenance
+
+[`pr-rebase`](https://github.com/LLazyEmail/pr-rebase) provides shared pull request maintenance automation, extracted from `documentation-actions`. Call `LLazyEmail/pr-rebase/.github/workflows/reusable-auto-rebase.yml@v1`, or pin a full commit SHA when required by repository rules.
+
 ## Related deep dives
 
 - [Full repository catalog](./repositories.md)

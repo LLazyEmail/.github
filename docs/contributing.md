@@ -65,18 +65,22 @@ Pin `LLazyEmail/documentation-actions@v2` (draft adoption may use `@main` only d
 
 The actions index is **append-only** (`docs/actions-index.md` in that repo): new actions add one table row at the end.
 
+### Pull request maintenance — [`pr-rebase`](https://github.com/LLazyEmail/pr-rebase)
+
+For new automation, use **`LLazyEmail/pr-rebase/.github/workflows/reusable-auto-rebase.yml@v1`**, or **`LLazyEmail/pr-rebase@v1`** as a step. Use a full commit SHA when required by repository rules, for example `d21107a8e832694916967900df1aedb041fa0e50 # v1.0.0`; see [`docs/pinning.md`](https://github.com/LLazyEmail/pr-rebase/blob/main/docs/pinning.md). The earlier auto-rebase workflows also remain in `documentation-actions`.
+
 ## Changelog and release flow
 
 Patterns vary by package type; do not hand-edit compiled changelogs when a fragment system exists.
 
 ### `.changelog/` fragments (Actions / workflows repos)
 
-Used by `email-template-workflows` and `documentation-actions`:
+Used by `email-template-workflows`, `documentation-actions`, and `pr-rebase`:
 
 1. PR adds a flat file under `.changelog/` (`semver:` required; optional `type:`).
 2. CI validates fragments (`skip-changelog` / `no-changelog` labels waive).
 3. A release workflow folds fragments into `CHANGELOG.md` and opens `rel/vX.Y.Z`.
-4. Merging the release PR (or tagging) publishes a GitHub Release; floating major tags (`v1`) move on publish.
+4. Merging the release PR (or tagging) publishes a GitHub Release; current floating major tags move on publish (`documentation-actions@v2`, `email-template-workflows@v3`, `pr-rebase@v1`). Commit SHA pins remain fixed.
 
 ### Changesets (library packages)
 

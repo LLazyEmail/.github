@@ -22,7 +22,7 @@
 | Convert Markdown to email | [Main project (markdown-to-email)](#-main-project) |
 | Browse documentation sites & lists | [Documentation side](#-documentation-side) |
 | Browse every repository | [Repository index](#-repository-index) · [Full catalog](https://github.com/LLazyEmail/.github/blob/main/docs/repositories.md) |
-| Use React email components | [React design system](#-react-design-system) |
+| Use React email components | [React design system](#%EF%B8%8F-react-design-system) |
 | Start a new template | [Starters & templates](#-starters--templates) |
 | Install npm / GitHub Packages | [npm packages](#-npm-packages) |
 | Adopt shared CI | [CI & workflow conventions](#-shared-ci--workflow-conventions) |
@@ -255,6 +255,7 @@ Active highlights by category. **Full table of every public repo** (including la
 | [render-template](https://github.com/LLazyEmail/render-template) | Deterministic part/compose HTML renderer with traces |
 | [template-runtime-display](https://github.com/LLazyEmail/template-runtime-display) | Email shell + inspector CLI on top of render-template |
 | [email-template-workflows](https://github.com/LLazyEmail/email-template-workflows) | Reusable GitHub Action: install → render → artifact → PR comment |
+| [pr-rebase](https://github.com/LLazyEmail/pr-rebase) | Automated pull request rebasing, conflict reporting, and fork PR superseding |
 | [validator](https://github.com/LLazyEmail/validator) | Small TypeScript validation helpers (`@llazyemail/validator`) |
 | [markdown-to-email](https://github.com/LLazyEmail/markdown-to-email) | Core engine for transforming Markdown into responsive HTML/React email templates |
 | [generator-markdown-to-html](https://github.com/LLazyEmail/generator-markdown-to-html) | Generator module for Markdown to HTML (unified / remark / rehype) |
@@ -312,7 +313,7 @@ Active highlights by category. **Full table of every public repo** (including la
 | [hn_email_template](https://github.com/LLazyEmail/hn_email_template) | HN template |
 | [mjml-email-template](https://github.com/LLazyEmail/mjml-email-template) | MJML version |
 | [nomoretogo_email_template](https://github.com/LLazyEmail/nomoretogo_email_template) | NMTG version |
-| [_trying-lit](https://github.com/LLazyEmail/_trying-lit) | Plain JS template (`atherdon-old-newsletter-js-outertemplate`) _(historical link; not in current public inventory — see `_playing_with_lit`)_ |
+| [_trying-lit](https://github.com/LLazyEmail/_trying-lit) | Plain JS template (`atherdon-old-newsletter-js-outertemplate`) _(historical link; not in current public inventory — see `_playing_with_lit`)_. **Redirect note:** this old URL now redirects to [hn_email_template](https://github.com/LLazyEmail/hn_email_template). |
 
 ### 🧪 Experimental and curated
 
@@ -378,6 +379,10 @@ Pin **`LLazyEmail/email-template-workflows@v3`** (generic defaults; `@v2` keeps 
 
 Pin **`LLazyEmail/documentation-actions@v2`** (v2.0.0 released 2026-11-16). v2 makes short-name aliases the public surface, for example `reusable-test-deploy`, `reusable-pages-deploy`, `reusable-readme-sync`, `reusable-image-check` and `reusable-pr-report`. The long names still work in v2 and are removed in v3; see [`docs/naming.md`](https://github.com/LLazyEmail/documentation-actions/blob/main/docs/naming.md). Reusable workflows cover Docusaurus test-deploy / Pages deploy, markdownlint, soft-fail lychee, changelog, docs-index, catalog API, auto-rebase, star-request, and awesome-list checks. Prefer copying from `examples/` over duplicating YAML. Checklist: [`skills/docusaurus-docs-site/SKILL.md`](https://github.com/LLazyEmail/documentation-actions/blob/main/skills/docusaurus-docs-site/SKILL.md).
 
+### Pull request maintenance — [`pr-rebase`](https://github.com/LLazyEmail/pr-rebase)
+
+[`pr-rebase`](https://github.com/LLazyEmail/pr-rebase) was extracted from `documentation-actions` and provides automated pull request rebasing, conflict reporting, failing-check reporting, manual squashing, and fork PR superseding. Use **`LLazyEmail/pr-rebase/.github/workflows/reusable-auto-rebase.yml@v1`** as a reusable workflow or **`LLazyEmail/pr-rebase@v1`** as an Action. Use a full commit SHA when required by repository rules, for example `d21107a8e832694916967900df1aedb041fa0e50 # v1.0.0`; see [`docs/pinning.md`](https://github.com/LLazyEmail/pr-rebase/blob/main/docs/pinning.md).
+
 ### Common rules
 
 - Pin **third-party** Actions to a full commit SHA with a `# vX.Y.Z` comment; Renovate updates them.
@@ -405,7 +410,7 @@ Co-authored-by: petroved <arthur.tkachenko.netweight@gmail.com>
 
 | Pattern | Used by | Flow |
 | --- | --- | --- |
-| `.changelog/` fragments | `email-template-workflows`, `documentation-actions` | Fragment → release PR folds into `CHANGELOG.md` → tag / GitHub Release → floating `v1` |
+| `.changelog/` fragments | `email-template-workflows`, `documentation-actions`, `pr-rebase` | Fragment → release PR folds into `CHANGELOG.md` → tag / GitHub Release → floating major tags (`documentation-actions@v2`, `email-template-workflows@v3`, `pr-rebase@v1`); SHA pins remain fixed |
 | Changesets | `generate-template` (and similar libraries) | `npx changeset` → Version Packages PR → publish on GitHub Release |
 | GitHub Release + publish workflow | `markup-generator`, `template-runtime-display`, … | Release / workflow publishes to npmjs or GitHub Packages |
 

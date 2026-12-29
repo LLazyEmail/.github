@@ -2,7 +2,7 @@
 
 Inventory of **public** repositories under [`LLazyEmail`](https://github.com/LLazyEmail), generated from `gh repo list` metadata and each repository’s README. Star counts and archive flags are taken from the GitHub API at documentation time — do not invent stats.
 
-- Public repos listed: **74**
+- Repositories listed: **76**
 - Archived: **3**
 - Forks: **4**
 
@@ -130,6 +130,12 @@ See also: [architecture](./architecture.md) · [contributing](./contributing.md)
 | --- | --- | --- | ---: | --- |
 | [.github](https://github.com/LLazyEmail/.github) | Organization profile README and shared org meta for github.com/LLazyEmail | — | 0 | |
 
+## Pull request maintenance
+
+| Repository | Description | Language | ★ | Notes |
+| --- | --- | --- | ---: | --- |
+| [pr-rebase](https://github.com/LLazyEmail/pr-rebase) | Standalone GitHub Action and reusable workflows for automated pull request rebasing, conflict reporting, manual squashing, failing-check reporting, and fork PR superseding | JavaScript | 0 | |
+
 ## Archived / legacy
 
 GitHub-archived repositories (collapsed for the profile README). Prefer current packages above.
@@ -142,6 +148,6 @@ GitHub-archived repositories (collapsed for the profile README). Prefer current 
 
 ## Notes
 
-- Historical profile links such as `generator-module` and `_trying-lit` are **not** present in the current public org inventory (they may have been renamed or removed).
+- Historical profile links such as `generator-module` and `_trying-lit` are **not** present in the current public org inventory (they may have been renamed or removed). **Redirect note:** `_trying-lit` now redirects to [hn_email_template](https://github.com/LLazyEmail/hn_email_template), and `generator-module` now redirects to [markup-generator](https://github.com/LLazyEmail/markup-generator).
 - `replacer`, `lit-typography`, and `_trying_frontmatter` are **archived** on GitHub.
 - Star counts (`★`) come from the GitHub API and change over time.
